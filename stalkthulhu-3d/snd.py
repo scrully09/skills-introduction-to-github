@@ -68,6 +68,4 @@ for n,t in((1,1.35),(4,5.0),(5,8.15),(6,12.3)):
     y=load(p);q=np.where(abs(y)>.01)[0];y=y[q[0]:q[-1]+1];print(n,t,round(t+len(y)/sr,2));i=int(t*sr);y=y[:N-i];vo[i:i+len(y)]+=y/np.sqrt((y**2).mean())*.17
 e=np.convolve(abs(vo),np.ones(9600)/9600,'same');du=1/(1+np.clip(e/.05,0,1)*1.25)
 mix=(np.tanh(fx*.8)*.62+mu*.62)*du[:,None]+vo[:,None];mix=np.tanh(mix*1.05)*.93;mix[-7200:]*=np.linspace(1,0,7200)[:,None]
-b=fx*du[:,None]*.5
-for t in(1.5,5.5,8.5,12.8):i=int(t*sr);j=i+sr*2;print(t,'voice/bed dB',round(20*np.log10(np.sqrt((vo[i:j]**2).mean())/np.sqrt((((np.tanh(fx*.8)*.62+mu*.62)*du[:,None])[i:j]**2).mean())),1))
 w=wave.open('snd.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(sr);w.writeframes((mix*32767).astype('<i2').tobytes())
